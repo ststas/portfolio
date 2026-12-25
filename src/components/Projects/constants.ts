@@ -16,33 +16,35 @@ export const PROJECTS_NAMES: Record<string, string> = {
   storyBook: "storyBook",
 } as const;
 
+// Links to projects on this domain are relative: they open on the same host
+// as the portfolio (ststas.localhost:8080 locally, ststas.dev in production)
 export const PROJECTS: ProjectType[] = [
   {
     name: PROJECTS_NAMES.next,
     image: "/images/project-portfolio.jpg",
     mediaSrc: "/images/project-portfolio.jpg",
-    webLink: "https://ststas.dev",
+    webLink: "/",
     githubLink: "https://github.com/ststas/portfolio",
   },
   {
     name: PROJECTS_NAMES.storyBook,
     image: "/images/project-storybook.jpg",
     mediaSrc: "/images/project-storybook.jpg",
-    webLink: "https://ststas.dev/storybook/",
+    webLink: "/storybook/",
     githubLink: "https://github.com/ststas/storybook",
   },
   {
     name: PROJECTS_NAMES.movies,
     image: "/images/project-movies-explorer.jpg",
     mediaSrc: "/images/project-movies-explorer.jpg",
-    webLink: "https://ststas.dev/movies/",
+    webLink: "/movies/",
     githubLink: "https://github.com/ststas/movies-explorer",
   },
   {
     name: PROJECTS_NAMES.todolist,
     image: "/images/todolist-typescript.jpg",
     mediaSrc: "/images/todolist-typescript.jpg",
-    webLink: "https://ststas.dev/todolist/",
+    webLink: "/todolist/",
     githubLink: "https://github.com/ststas/todolist",
   },
   {
@@ -55,7 +57,7 @@ export const PROJECTS: ProjectType[] = [
     name: PROJECTS_NAMES.mesto,
     image: "/images/project-front-backend.jpg",
     mediaSrc: "/images/project-front-backend.jpg",
-    webLink: "https://ststas.dev/mesto/",
+    webLink: "/mesto/",
     githubLink: "https://github.com/ststas/mesto-docker",
   },
   {

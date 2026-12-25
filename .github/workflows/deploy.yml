@@ -1,17 +1,14 @@
 name: Deploy ststas.dev
 
+# Manual deploy to the old Lightsail host, from the `lightsail` branch only.
+# `main` holds the Kubernetes version of the app and must not be deployed there
 on:
-  workflow_run:
-    workflows: ["E2E Tests"]
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    # Deploy will wait for e2e-tests workflow to complete successfully
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/lightsail'
 
     steps:
       - name: Checkout code
@@ -23,11 +20,6 @@ jobs:
           chmod 600 aws_rsa.pem
         env:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-
-      - name: Debug private key
-        run: |
-          cat aws_rsa.pem | head -n 5
-          ls -l aws_rsa.pem
 
       - name: Check SSH connection
         run: |
