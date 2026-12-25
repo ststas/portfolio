@@ -1,0 +1,22 @@
+# Rebuilt inside the image
+node_modules
+.next
+out
+
+# Secrets and keys must never get into the build context
+.env*
+*.pem
+
+# Not needed for the build
+.git
+.github
+.husky
+.vscode
+tests
+test-results
+playwright-report
+blob-report
+Dockerfile*
+.dockerignore
+*.log
+.DS_Store
